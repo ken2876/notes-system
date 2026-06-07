@@ -1,15 +1,13 @@
 <?php
 
-$conn = mysqli_connect(
-    "localhost",
-    "root",
-    "",
-    "notes_management"
-);
+$host = getenv('MYSQLHOST');
+$user = getenv('MYSQLUSER');
+$password = getenv('MYSQLPASSWORD');
+$dbname = getenv('MYSQLDATABASE');
+$port = getenv('MYSQLPORT');
 
-if(!$conn)
-{
-    die("Connection Failed");
+$conn = mysqli_connect($host, $user, $password, $dbname, $port);
+
+if (!$conn) {
+    die("DB ERROR: " . mysqli_connect_error());
 }
-
-?>
